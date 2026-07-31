@@ -13,6 +13,10 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
 
+// Social preview tags need absolute URLs. Update this if the domain changes.
+const SITE_URL = "https://loja-florzinha.vercel.app";
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -77,16 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "gardenhouse" },
       { name: "description", content: "Garden House Designs showcases floral arrangements and subscription plans with a focus on visual appeal." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Garden House by Bellore" },
       { property: "og:title", content: "gardenhouse" },
       { property: "og:description", content: "Garden House Designs showcases floral arrangements and subscription plans with a focus on visual appeal." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { property: "og:site_name", content: "Garden House by Bellore" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "gardenhouse" },
       { name: "twitter:description", content: "Garden House Designs showcases floral arrangements and subscription plans with a focus on visual appeal." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/bc4b9816-2537-46b1-b72c-5b61bc85384f/id-preview-5ea5d06d--942537a5-7ee8-4124-a8a3-7aa0bbe636fa.lovable.app-1778527102462.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/bc4b9816-2537-46b1-b72c-5b61bc85384f/id-preview-5ea5d06d--942537a5-7ee8-4124-a8a3-7aa0bbe636fa.lovable.app-1778527102462.png" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "675" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
