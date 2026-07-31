@@ -12,4 +12,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Fail the build if the nitro peer dep is missing instead of silently shipping
+  // a deploy with no server output. Preset is auto-detected from the CI platform.
+  nitro: true,
+  vite: {
+    // lightningcss resolves the remote @import in src/styles.css as a local path
+    // and fails; postcss leaves it untouched.
+    css: { transformer: "postcss" },
+  },
 });
