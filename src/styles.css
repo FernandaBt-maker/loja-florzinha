@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Allura&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-bronze: var(--bronze);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Cream/ivory background */
+  --background: oklch(0.975 0.012 90);
+  --foreground: oklch(0.28 0.02 130);
+
+  --card: oklch(0.99 0.008 90);
+  --card-foreground: oklch(0.28 0.02 130);
+  --popover: oklch(0.99 0.008 90);
+  --popover-foreground: oklch(0.28 0.02 130);
+
+  /* Sage green primary */
+  --primary: oklch(0.48 0.04 130);
+  --primary-foreground: oklch(0.97 0.012 90);
+
+  --secondary: oklch(0.94 0.015 90);
+  --secondary-foreground: oklch(0.32 0.03 130);
+
+  --muted: oklch(0.94 0.012 90);
+  --muted-foreground: oklch(0.5 0.02 130);
+
+  --accent: oklch(0.62 0.08 55);
+  --accent-foreground: oklch(0.98 0.008 90);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.008 90);
+
+  --border: oklch(0.88 0.015 90);
+  --input: oklch(0.88 0.015 90);
+  --ring: oklch(0.48 0.04 130);
+
+  /* Brand tokens */
+  --cream: oklch(0.96 0.015 85);
+  --sage: oklch(0.55 0.045 130);
+  --sage-deep: oklch(0.4 0.04 130);
+  --bronze: oklch(0.6 0.09 55);
+}
+
+.dark {
+  --background: oklch(0.2 0.02 130);
+  --foreground: oklch(0.96 0.015 85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .tracking-brand {
+    letter-spacing: 0.18em;
+  }
+  .divider-leaf::after {
+    content: "";
+    display: block;
+    margin: -0.75rem auto 0;
+    width: 240px;
+    height: 60px;
+    background-image: url("/branch-divider.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+}
+
+.by-bellore {
+  font-family: "Allura", cursive !important;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id], footer[id] {
+  scroll-margin-top: 96px;
+}
